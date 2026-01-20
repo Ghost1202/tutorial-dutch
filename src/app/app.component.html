@@ -1,0 +1,66 @@
+<!-- Top bar -->
+<div class="top-bar">
+  <button class="menu-btn" (click)="toggleMenu()">☰</button>
+
+  <div class="menu" *ngIf="menuOpen">
+    <button class="menu-item" (click)="openFaq()">FAQ</button>
+  </div>
+</div>
+
+<!-- Main content -->
+<div class="container">
+  <h1>Мой словарь</h1>
+
+  <form (ngSubmit)="addWord()" class="card">
+    <label>
+      Слово
+      <input [(ngModel)]="word" name="word" required />
+    </label>
+
+    <label>
+      Перевод
+      <input [(ngModel)]="translation" name="translation" required />
+    </label>
+
+    <button type="submit">Добавить</button>
+  </form>
+
+  <div class="count">
+    Слов: {{ words.length }}
+  </div>
+
+  <div class="list">
+    <div *ngFor="let w of words" class="item">
+      <div>
+        <div class="word">{{ w.word }}</div>
+        <div class="translation">{{ w.translation }}</div>
+      </div>
+
+      <button class="delete" (click)="deleteWord(w.id)">Удалить</button>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ Modal -->
+<div class="overlay" *ngIf="showFaq" (click)="closeFaq()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <h2>FAQ</h2>
+
+    <p>
+      <strong>Что это?</strong><br />
+      Личный словарь для хранения слов и переводов.
+    </p>
+
+    <p>
+      <strong>Где хранятся данные?</strong><br />
+      Локально в браузере (localStorage).
+    </p>
+
+    <p>
+      <strong>Можно ли потерять данные?</strong><br />
+      Да, если очистить данные браузера.
+    </p>
+
+    <button (click)="closeFaq()">Закрыть</button>
+  </div>
+</div>
